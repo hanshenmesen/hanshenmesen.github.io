@@ -57,3 +57,17 @@
 .career-affiliation{font-size:13px;color:var(--body);line-height:1.7;margin-top:4px}
 .service-row>h3{font-size:13px}.conference-list>li,.journal-list>li{font-size:13px}
 @media(max-width:760px){.ace-badge{font-size:10px;padding:2px 7px}.career-affiliation{font-size:12px}.conference-list>li,.journal-list>li{font-size:12px}}
+
+.bib-first abbr{text-decoration:none}
+/* Use the gap between the year and the native list marker for authorship. */
+.bib-group li{position:relative}
+.bib-first{position:absolute;left:-94px;top:1px;padding:1px 4px;border-radius:4px;background:#edf2e9;color:#36593b;font-size:10px;font-weight:600;line-height:1.55;white-space:nowrap}
+@media(min-width:761px){
+ .bib-group h3 span{display:block;white-space:nowrap}
+ .bib-first abbr{display:none}
+}
+@media(max-width:760px){
+ .bib-group ol{padding-left:56px}
+ .bib-first{left:-56px}
+ .bib-first span{display:none}
+}
