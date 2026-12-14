@@ -55,3 +55,22 @@ if (newsWindow) {
   new ResizeObserver(syncNewsScroll).observe(newsWindow.querySelector('.news-list'));
   syncNewsScroll();
 }
+
+// Keep each figure linked to the full-resolution asset when dialogs are unavailable.
+const viewer = document.getElementById('figure-viewer');
+if (viewer && typeof viewer.showModal === 'function') {
+  const image = viewer.querySelector('img');
+  document.querySelectorAll('.paper-figure').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      viewer.querySelector('a').href = link.href;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+}
