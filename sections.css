@@ -71,3 +71,8 @@
  .bib-first{left:-56px}
  .bib-first span{display:none}
 }
+
+.paper-links .scholar-citation{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){
+ .paper-links{gap:8px 14px}
+}
