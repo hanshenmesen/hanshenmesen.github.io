@@ -52,8 +52,22 @@ if (newsWindow) {
   });
   newsWindow.addEventListener('scroll', syncNewsScroll, { passive: true });
   new ResizeObserver(syncNewsScroll).observe(newsWindow);
-  new ResizeObserver(syncNewsScroll).observe(newsWindow.querySelector('.news-list'));
-  syncNewsScroll();
+  // Show complete rows at the top of the news viewport.
+  const newsList = newsWindow.querySelector('.news-list');
+  const sizeNews = () => {
+    const start = newsList.getBoundingClientRect().top;
+    const limit = window.innerWidth <= 760 ? 340 : 270;
+    let height = 0;
+    for (const row of newsList.children) {
+      const end = Math.ceil(row.getBoundingClientRect().bottom - start);
+      if (height && end > limit) break;
+      height = end;
+    }
+    newsWindow.style.setProperty('--updates-height', height + 'px');
+    syncNewsScroll();
+  };
+  new ResizeObserver(sizeNews).observe(newsList);
+  sizeNews();
 }
 
 // Keep each figure linked to the full-resolution asset when dialogs are unavailable.
