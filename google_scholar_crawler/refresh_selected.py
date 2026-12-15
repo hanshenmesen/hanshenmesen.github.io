@@ -62,6 +62,8 @@ def refresh(page, profile, date):
         matched.add(key)
         count, cluster = parser.rows[key]
         print(f'{key}: {count} citations')
+        if f'cites={cluster}"' in link[0] and f'<strong>{count}</strong>' in link[0]:
+            return link[0]
         tooltip = f'Google Scholar · Cited by {count} · {date}'
         return (f'<a class="scholar-citation" data-scholar-id="{key}" '
                 f'href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites={cluster}" '

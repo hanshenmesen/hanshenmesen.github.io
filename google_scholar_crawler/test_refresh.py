@@ -18,7 +18,7 @@ class ScholarTest(unittest.TestCase):
             updated = refresh(self.page, self.row(target[1]), "01 Jan 2027")
             self.assertIn('Cited by <strong>21</strong>', updated)
             self.assertIn('cites=12345"', updated)
-            self.assertEqual(refresh(updated, self.row(target[1]), "01 Jan 2027"), updated)
+            self.assertEqual(refresh(updated, self.row(target[1]), "02 Jan 2027"), updated)
             for other in self.links:
                 if other != target:
                     self.assertIn(other[0], updated)

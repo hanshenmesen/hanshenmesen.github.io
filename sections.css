@@ -3,14 +3,14 @@
 .career-record:last-child{border-bottom:0;padding-bottom:0}
 .career-record:first-of-type{padding-top:4px}
 .career-copy{min-width:0;padding-top:1px}
-.career-copy h3{font-size:15px;line-height:1.5;font-weight:600;letter-spacing:-.15px}
-.career-copy h3>span{margin-left:5px;font-size:12px;font-weight:400;color:var(--muted)}
+.career-copy h3{font-size:18px;line-height:1.5;font-weight:680;letter-spacing:-.15px}
+.career-copy h3>span{margin-left:5px;font-size:14px;font-weight:500;color:var(--muted)}
 .org-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.career-role{font-size:14px;color:var(--body);margin-top:4px;line-height:1.6}
-.career-meta{font-size:13px;color:var(--muted);line-height:1.7;margin-top:4px}
+.career-role{font-size:16px;font-weight:550;color:var(--body);margin-top:4px;line-height:1.6}
+.career-meta{font-size:14px;color:var(--muted);line-height:1.7;margin-top:4px}
 .career-meta a{color:var(--accent)}
-.career-record>time{font-family:var(--mono);font-size:11px;line-height:1.7;white-space:nowrap;color:var(--muted);padding-top:3px;text-align:right}
-.expected-date{display:block;font-family:var(--sans);font-size:10px;color:var(--muted);margin-top:3px}
+.career-record>time{font-family:var(--mono);font-size:13px;font-weight:600;line-height:1.7;white-space:nowrap;color:var(--muted);padding-top:3px;text-align:right}
+.expected-date{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:3px}
 
 /* Reviewer lists flow horizontally and wrap naturally as space changes. */
 .service-row{display:grid;grid-template-columns:154px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -28,13 +28,13 @@
 
 @media(max-width:760px){
  .career-record{grid-template-columns:40px minmax(0,1fr);gap:11px 14px;padding:21px 0}
- .career-copy h3{font-size:14px}
- .career-copy h3>span{font-size:11px;margin-left:3px}
- .career-role{font-size:13px;margin-top:4px}
- .career-meta{font-size:12px}
- .career-record>time{grid-column:2;grid-row:2;text-align:left;padding:0;font-size:10px;margin-top:-5px}
+ .career-copy h3{font-size:16px}
+ .career-copy h3>span{font-size:13px;margin-left:3px}
+ .career-role{font-size:15px;margin-top:4px}
+ .career-meta{font-size:14px}
+ .career-record>time{grid-column:2;grid-row:2;text-align:left;padding:0;font-size:12px;margin-top:-5px}
  .org-heading{gap:7px}
- .expected-date{display:inline;margin-left:8px;font-size:9px}
+ .expected-date{display:inline;margin-left:8px;font-size:11px}
  .service-row{grid-template-columns:1fr;gap:11px;padding:19px 0}
  .service-row>h3{margin:0;font-size:12px}
  .conference-list{gap:7px}
@@ -54,25 +54,34 @@
 @media(max-width:760px){.org-mark{width:40px;height:40px}.org-mark img{width:40px;height:40px}.org-ant img{width:auto;height:40px;left:4px}.org-source img{width:auto;height:30px;left:3px;top:5px}.org-ucas img{width:auto;height:40px}}
 
 .ace-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;line-height:1.5;color:#bf1736;background:#ffe8ed;border:1px solid #f5b3c0;border-radius:4px;padding:3px 8px;letter-spacing:.15px}
-.career-affiliation{font-size:13px;color:var(--body);line-height:1.7;margin-top:4px}
-.service-row>h3{font-size:13px}.conference-list>li,.journal-list>li{font-size:13px}
-@media(max-width:760px){.ace-badge{font-size:10px;padding:2px 7px}.career-affiliation{font-size:12px}.conference-list>li,.journal-list>li{font-size:12px}}
+.career-affiliation{font-size:15px;color:var(--body);line-height:1.7;margin-top:4px}
+.service-row>h3{font-size:15px;font-weight:650}.conference-list>li,.journal-list>li{font-size:15px}
+@media(max-width:760px){.ace-badge{font-size:10px;padding:2px 7px}.career-affiliation{font-size:14px}.conference-list>li,.journal-list>li{font-size:14px}}
 
 .bib-first abbr{text-decoration:none}
 /* Use the gap between the year and the native list marker for authorship. */
 .bib-group li{position:relative}
-.bib-first{position:absolute;left:-94px;top:1px;padding:1px 4px;border-radius:4px;background:#edf2e9;color:#36593b;font-size:10px;font-weight:600;line-height:1.55;white-space:nowrap}
+.bib-first{position:absolute;left:-112px;top:1px;padding:1px 6px;border-radius:4px;background:#d9f1e7;color:#064e3b;font-size:11px;font-weight:700;line-height:1.55;white-space:nowrap}
 @media(min-width:761px){
  .bib-group h3 span{display:block;white-space:nowrap}
  .bib-first abbr{display:none}
 }
 @media(max-width:760px){
- .bib-group ol{padding-left:56px}
- .bib-first{left:-56px}
+ .bib-group ol{padding-left:58px}
+ .bib-first{left:-58px;padding-inline:4px}
  .bib-first span{display:none}
 }
 
-.paper-links .scholar-citation{white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(max-width:1000px){
- .paper-links{gap:8px 14px}
+
+/* Keep Scholar counts next to the venue, clear of the paper illustration. */
+.scholar-citation{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:5px 10px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:white;font:600 14px/1.25 var(--sans);white-space:nowrap;font-variant-numeric:tabular-nums}
+.scholar-citation .icon{color:inherit;width:16px;height:16px}
+.scholar-citation strong{font-size:18px;line-height:1.25;font-weight:750}
+.scholar-citation[href*="view_citation"]{background:white;color:var(--accent)}
+.paper-venue .scholar-citation:hover{color:white;background:#004435;text-decoration:none}
+@media(max-width:1000px){.paper-links{gap:10px 16px}}
+@media(max-width:760px){
+ .scholar-citation{font-size:13px;padding:5px 8px;gap:5px}
+ .scholar-citation strong{font-size:17px}
+ .career-record>time{white-space:normal}
 }

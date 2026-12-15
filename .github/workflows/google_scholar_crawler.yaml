@@ -1,7 +1,5 @@
 name: Refresh selected Google Scholar citations
 on:
-  schedule:
-    - cron: '23 0 * * *' # 08:23 in Beijing
   workflow_dispatch:
 
 permissions:
