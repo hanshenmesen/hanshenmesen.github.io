@@ -62,8 +62,11 @@
 /* Stack authorship and conference rank before the native list marker. */
 .bib-group li{position:relative}
 .bib-labels{position:absolute;left:-112px;top:1px;display:grid;gap:3px;width:74px;text-align:center}
-.bib-first,.bib-ccf{padding:1px 2px;border-radius:4px;font-size:11px;line-height:1.55;white-space:nowrap}
-.bib-ccf{font-weight:600}
+.bib-labels:has(>.bib-oral){grid-template-columns:auto auto}
+.bib-first{grid-column:1/-1}
+.bib-first,.bib-ccf,.bib-oral{padding:1px 2px;border-radius:4px;font-size:11px;line-height:1.55;white-space:nowrap}
+.bib-ccf,.bib-oral{font-weight:600}
+.bib-oral{color:#854609;background:#fff0d4}
 .bib-ccf[data-rank="A"]{color:#ad2230;background:#fde7e9}
 .bib-ccf[data-rank="B"]{color:#126639;background:#def5e6}
 .bib-group li:has(.bib-labels > :nth-child(2)){min-height:44px}
@@ -74,7 +77,8 @@
 @media(max-width:760px){
  .bib-group ol{padding-left:72px}
  .bib-labels{left:-72px;width:44px}
- .bib-ccf{font-size:10px}
+ .bib-labels:has(>.bib-oral){left:-86px;width:64px;gap:2px}
+ .bib-ccf,.bib-oral{font-size:10px}
  .bib-first span{display:none}
 }
 
