@@ -59,16 +59,20 @@
 @media(max-width:760px){.ace-badge{font-size:10px;padding:2px 7px}.career-affiliation{font-size:14px}.conference-list>li,.journal-list>li{font-size:14px}}
 
 .bib-first abbr{text-decoration:none}
-/* Use the gap between the year and the native list marker for authorship. */
+/* Stack authorship and conference rank before the native list marker. */
 .bib-group li{position:relative}
-.bib-first{position:absolute;left:-112px;top:1px;padding:1px 6px;border-radius:4px;background:#d9f1e7;color:#064e3b;font-size:11px;font-weight:700;line-height:1.55;white-space:nowrap}
+.bib-labels{position:absolute;left:-112px;top:1px;display:grid;gap:3px;width:74px;text-align:center}
+.bib-first,.bib-ccf{padding:1px 2px;border-radius:4px;font-size:11px;line-height:1.55;white-space:nowrap}
+.bib-ccf{font-weight:600;color:var(--accent);background:#f3f5f8}
+.bib-group li:has(.bib-labels > :nth-child(2)){min-height:44px}
 @media(min-width:761px){
  .bib-group h3 span{display:block;white-space:nowrap}
  .bib-first abbr{display:none}
 }
 @media(max-width:760px){
- .bib-group ol{padding-left:58px}
- .bib-first{left:-58px;padding-inline:4px}
+ .bib-group ol{padding-left:72px}
+ .bib-labels{left:-72px;width:44px}
+ .bib-ccf{font-size:10px}
  .bib-first span{display:none}
 }
 
