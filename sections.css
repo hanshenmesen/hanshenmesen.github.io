@@ -65,7 +65,7 @@
 .bib-first,.bib-ccf{padding:1px 2px;border-radius:4px;font-size:11px;line-height:1.55;white-space:nowrap}
 .bib-ccf{font-weight:600}
 .bib-ccf[data-rank="A"]{color:#ad2230;background:#fde7e9}
-.bib-ccf[data-rank="B"]{color:#164da3;background:#dceaff}
+.bib-ccf[data-rank="B"]{color:#126639;background:#def5e6}
 .bib-group li:has(.bib-labels > :nth-child(2)){min-height:44px}
 @media(min-width:761px){
  .bib-group h3 span{display:block;white-space:nowrap}
