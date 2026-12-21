@@ -1,5 +1,7 @@
 name: Refresh selected Google Scholar citations
 on:
+  schedule:
+    - cron: '23 0 * * *'  # 08:23 Asia/Shanghai
   workflow_dispatch:
 
 permissions:
@@ -12,20 +14,50 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+      - name: Test publication matching and safeguards
+        run: python3 -m unittest discover -b -s google_scholar_crawler
       - name: Match publications by Google Scholar ID
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python3 google_scholar_crawler/refresh_selected.py
-      - name: Save refreshed citations and rebuild the site
+      - name: Publish only changed citations
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet -- index.html; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- index.html
-            git commit -m "Refresh selected Google Scholar citation counts"
-            git push origin HEAD:main
-            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          set -euo pipefail
+          git diff --check
+          if git diff --quiet; then
+            echo 'No citation changes.'
+            exit 0
           fi
+          test "$(git diff --name-only)" = index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh selected Google Scholar citation counts" -- index.html
+          git push origin HEAD:main
+          # A GITHUB_TOKEN push does not automatically build branch-based Pages.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Check published citations against the verified page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import time
+          from urllib.request import urlopen
+          from google_scholar_crawler.refresh_selected import LINK
+
+          def citations(html):
+              return [m[0] for m in LINK.finditer(html)]
+
+          expected = citations(Path('index.html').read_text(encoding='utf-8'))
+          for attempt in range(15):
+              with urlopen('https://hanshenmesen.github.io/?check=' + str(time.time_ns()), timeout=15) as page:
+                  if expected and citations(page.read().decode('utf-8')) == expected:
+                      print(f'Verified {len(expected)} live Scholar links.')
+                      break
+              time.sleep(12)
+          else:
+              raise SystemExit('Published Scholar links do not match the verified data.')
+          PY
