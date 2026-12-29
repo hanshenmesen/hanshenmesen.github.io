@@ -25,7 +25,7 @@ nav .icon,.contact-link .icon,.section-heading .icon,.eyebrow .icon,.research-di
 .intro .bio>p:first-child{grid-area:4/1;font-size:16px;line-height:1.75;color:var(--body);margin:14px 0 0;text-wrap:balance}
 .text-link,.paper-links>a,.research-details>summary{font-weight:500}
 .intro .text-link{font-size:15px;gap:4px}
-.intro .graduation-note{grid-area:5/1/6/-1;margin-top:17px;color:#963b3b;background:none;border:0;padding:0;font-size:15px;line-height:1.65}
+.intro .graduation-note{grid-area:5/1/6/-1;margin-top:17px;color:#963b3b;background:none;border:0;padding:0;font-size:14px;line-height:1.65;text-wrap:balance}
 /* Keep the highlight tight to each line, including on narrow screens. */
 .graduation-note strong {
  font-weight:600;
@@ -97,7 +97,7 @@ nav .icon,.contact-link .icon,.section-heading .icon,.eyebrow .icon,.research-di
  .research-directions li+li:before{margin-inline:9px}
  .intro .bio>p:first-child{grid-column:1/-1;margin-top:13px;line-height:1.62}
  .intro .text-link{font-size:14px}
- .intro .graduation-note{font-size:14px;line-height:1.72;margin-top:14px}
+ .intro .graduation-note{line-height:1.72;margin-top:14px}
  .intro .gaming-note{margin-top:10px;line-height:1.6;font-size:14px}
  .intro .profile-links{display:flex;gap:14px;margin-top:15px;font-size:14px}
  .profile-links .icon{display:none}
